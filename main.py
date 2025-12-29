@@ -15,6 +15,7 @@ class Perceptron:
         self.weights = [random.random(),random.random(),random.random()]
 
         self.alpha = alpha
+        self.epoche = 0
         return
 
     def print_perceptron(self,x1,x2,output):
@@ -38,6 +39,7 @@ class Perceptron:
 
 
     def trainPerceptron(self):
+
         indexes = [i for i in range(0,len(trainingsdata))]
         shuffle(indexes)
         for idx in indexes:
@@ -55,6 +57,7 @@ class Perceptron:
             output = self.heavifunction(x1, x2)
 
             self.print_perceptron(x1,x2,output)
+            self.epoche += 1
 
 
 
@@ -71,7 +74,8 @@ if __name__ == '__main__':
     andg = Perceptron(0.1)
     while(not andg.testPerceptron()):
         andg.trainPerceptron()
-    print("\n\n\n Perzeptron fertig \n\n\n")
+    print("fertiges perceptron: \n")
     for i in range(len(trainingsdata)):
         andg.print_perceptron(trainingsdata[i][0],trainingsdata[i][1],andg.heavifunction(trainingsdata[i][0],trainingsdata[i][1]))
+    print(f"""\n\n\n Perzeptron fertig es hat {andg.epoche} Epochen gebraucht\n\n\n""")
 
